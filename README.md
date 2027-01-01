@@ -1,3 +1,35 @@
+# 交接相册 / Handover Album
+
+**[下载交接相册](https://github.com/zachshi-ai/zach-ai-tools/releases/download/handover-album-v1/handover.html)**　·　**[Download Handover Album](https://github.com/zachshi-ai/zach-ai-tools/releases/download/handover-album-v1/handover.html)**
+
+租房交接时，把同一位置的全景和近照放在一起，做成一份可打印的图文记录。工具支持中英文，下载后双击 `handover.html`，在电脑浏览器里离线使用。
+
+另一个工具　[下载一线成像 / One Thread](https://github.com/zachshi-ai/zach-ai-tools/releases/download/one-thread-v1/one-thread.html)
+
+## 先试四张模拟图
+
+点「预览交接册」。厨房和卧室都有窗台，厨房的 01 和 04 放在一起，卧室的 02 和 03 放在一起。04 模糊，所以厨房窗台显示「待核实」。
+
+1. 点「编辑照片」→「使用自己的照片」，可一次选择多张 JPG、PNG 或 WebP。
+2. 填写房间和位置，同一处用相同写法。选择全景或近照，核对清晰度，只写看得清的事实。
+3. 点「预览交接册」，检查标记的位置。返回「编辑照片」，缺图用「添加照片」，模糊用「补拍替换」。选择自己拍的清晰照片，重新确认清晰度并填写备注。
+4. 点「打印 / 存为 PDF」，选择「另存为 PDF」。建议用 A4 纸，并关闭浏览器的页眉和页脚，避免打印本地路径。
+
+照片在浏览器内处理，原文件不变，导入副本最长边上限为 1920 像素。清晰度由你判断，工具只按填写的信息整理。刷新或关闭页面会丢失编辑，请先导出并核对 PDF。
+
+## Make your own photo log
+
+Download `handover.html`, open it in a desktop browser and select **English**. Try **Preview log** with the four simulated images. The kitchen windowsill pairs 01 with 04, while the bedroom windowsill pairs 02 with 03. The blurry kitchen detail needs a retake.
+
+1. Choose **Edit photos** → **Use my photos**. Select one or more JPG, PNG or WebP files.
+2. Enter the same room and spot for matching shots. Pick **Wide** or **Detail**, check clarity yourself and record only what you can see.
+3. Select **Preview log** and review the flags. Go back to **Edit photos**. Use **Add photos** for missing views or **Retake** to replace a blurry photo with a new one from your device. Check clarity and add a fresh note.
+4. Select **Print / Save PDF** and choose **Save as PDF**. Use A4 and turn off browser headers and footers to keep local paths out of the PDF.
+
+This tool runs offline and groups photos using your entries. It works with copies up to 1,920 pixels on the longest side. Your originals stay unchanged. Save and check the PDF before refreshing or closing the tab.
+
+---
+
 # 一线成像 · One Thread
 
 **[下载一线成像](https://github.com/zachshi-ai/zach-ai-tools/releases/download/one-thread-v1/one-thread.html)**　·　[Download One Thread](https://github.com/zachshi-ai/zach-ai-tools/releases/download/one-thread-v1/one-thread.html)
