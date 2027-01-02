@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>一摆成浪 · 十五颗摆球的节拍实验</title>
+<style>
+:root{color-scheme:dark;--fg:#f9eed2;--muted:#adc1b8;--border:#48645b80;--gold:#f0cb82;--verm:#ff8b68;--ink:#092426;--panel:#123333;--bg:#051c1f;--serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}body{margin:0;padding:0 28px 22px;background:radial-gradient(ellipse at 28% 10%,#13383755,transparent 56%),var(--bg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color:var(--fg)}
+main,header,footer{max-width:1080px;margin:auto}
+h1,p,h2{margin:0}header,.row,.tools,.buttons,.sample,.mode,.scene-title,.mast,.transport,.caption,.swatches{display:flex;align-items:center;justify-content:space-between}
+header{padding:21px 0 19px;border-bottom:1px solid var(--border);margin-bottom:24px}
+h1{font:700 33px/1.15 var(--serif);letter-spacing:.09em}header p{color:var(--muted);letter-spacing:.12em;font-size:13px;white-space:nowrap}
+.mast{gap:17px}.mast svg{color:var(--gold);width:46px;height:38px}
+main{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(350px,1fr);gap:clamp(25px,4.8vw,64px)}
+figure{margin:0;min-width:0}#stage{display:block;width:100%;height:100%;position:absolute;inset:0;cursor:pointer;touch-action:pan-y}
+.chamber{position:relative;border:1px solid #49645a;border-radius:8px;overflow:hidden;background:#0c3130;isolation:isolate;min-height:455px;height:clamp(460px,62vh,640px)}
+button,select,input{font:inherit;color:inherit;font-variant-numeric:tabular-nums;cursor:pointer;accent-color:var(--gold)}
+button,select{border:1px solid var(--border);background:#113030;border-radius:6px;min-height:42px;transition:background .14s,color .14s,box-shadow .14s;padding:8px 12px;white-space:nowrap}
+select{min-height:36px;padding:4px 9px;background:#102e2e}
+button:hover,select:hover{background:#214442;color:#ffe6af}button:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #ffd48b;outline-offset:3px}
+button[aria-pressed=true],.primary{color:#092426;background:var(--gold);border-color:var(--gold);font-weight:650}.primary:hover{background:#ffdfa4;color:var(--ink)}
+.segment{display:flex;border:1px solid var(--border);background:#061a1b;border-radius:8px;gap:3px;padding:4px}
+.segment button{flex:1;border:0;background:transparent;font-weight:500;color:var(--muted);font-size:16px;min-height:40px}
+.segment button:hover{background:#23443e}
+.segment button[aria-pressed=true]{color:#092426;background:var(--gold);font-weight:600}
+h2{font:650 26px/1.32 var(--serif);letter-spacing:.04em}
+.sub{font-size:14px;color:var(--muted)}.mode,.sample{margin:18px 0 10px}.sample{margin-top:0}
+.rule{margin:10px 0 16px;font-size:14px;min-height:44px;color:var(--muted)}
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.picker button{font-size:16px}.picker button[aria-pressed=true]{background:#1e403a;color:#ffdfa4;border-color:#d7b26d}
+.sep{padding-top:18px;margin-top:19px;border-top:1px solid var(--border)}
+.watch{display:flex;align-items:center;gap:8px}.signal{display:inline-block;width:10px;height:10px;border-radius:100%;background:var(--verm);box-shadow:0 0 13px #ef845278}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:15px}
+.metrics span{font-size:12px;color:var(--muted);display:block;letter-spacing:.035em}.metrics b{display:block;font-size:clamp(21px,2.2vw,29px);line-height:1.45;font-weight:540;letter-spacing:-.026em}
+#ball-count{color:var(--gold)}
+.transport{margin-top:13px;gap:15px}.transport button{min-width:80px}.timer{font-size:18px;color:var(--gold);font-weight:580;white-space:nowrap;min-width:4.8em;text-align:right;font-feature-settings:"tnum" 1}
+#timeline{margin:0;display:block;flex:1;min-width:40px;width:100%;height:22px;cursor:ew-resize;background:transparent;appearance:none;-webkit-appearance:none}
+#timeline::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--gold) var(--fill,0%),#36534e var(--fill,0%))}
+#timeline::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:var(--gold);margin-top:-6px;box-shadow:0 1px 9px #010e0d}
+#timeline::-moz-range-track{height:4px;background:#36534e}#timeline::-moz-range-progress{height:4px;background:var(--gold)}
+.buttons{gap:8px;margin-top:10px}.buttons button{flex:1;font-size:14px;min-height:36px;padding:6px 8px;background:transparent}
+.buttons button:hover{background:var(--panel)}
+#jump button[aria-pressed=true]{background:#2d4a42;color:#fff0c9;border-color:#58796e}
+#status{margin-top:10px;color:#d5e4d6;min-height:25px;font-size:14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}#measure{white-space:nowrap}#elapsed{color:var(--gold);font-weight:600}#state{font-size:13px;color:var(--muted)}
+.tools{gap:8px}.tools button{flex:1;display:flex;justify-content:center;align-items:center;gap:6px;padding:8px}
+.tools svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7}
+.swatches{gap:12px}.swatches button{background:var(--dot);position:relative;border-radius:50%;min-height:0;padding:0;width:20px;height:20px;border:1px solid #fffbf464}
+.swatches button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 4px #f6eed0}
+.color{margin-bottom:17px;display:flex;justify-content:space-between;align-items:center}.color label{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:14px;white-space:nowrap}
+#trail{width:16px;height:16px;margin:0}.colors{display:flex;align-items:center;gap:15px}
+footer{margin:22px auto 0;padding-top:15px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}
+summary{cursor:pointer;color:var(--gold);width:max-content}details{margin-bottom:9px}details p{max-width:770px;margin-top:8px}
+#message{margin-top:8px;font-size:13px;color:#afd6c6}
+@media(min-width:881px){.side{padding-top:4px}.clock{max-width:100%}}
+@media(max-width:880px){body{padding-inline:18px}header{padding:14px 0;margin-bottom:16px}.mast{gap:10px}.mast svg{width:36px}h1{font-size:28px}header p{font-size:11px;letter-spacing:.03em}main{max-width:620px;grid-template-columns:1fr;gap:20px}header,footer{max-width:620px}.chamber{min-height:0;height:clamp(315px,47vh,490px)}h2{font-size:24px}.mode{margin-top:12px}.rule{min-height:auto;margin-block:10px}.sample{margin:14px 0 7px}.sep{margin-top:14px;padding-top:14px}.metrics{margin-top:9px}.metrics b{font-size:24px}.transport{gap:12px}.timer{font-size:17px}.buttons{margin-top:8px}#status{margin-top:8px}.tools button{font-size:14px}}
+@media(max-width:400px){body{padding-inline:13px}header p{letter-spacing:0;font-size:10px}.mast svg{width:30px}h1{font-size:25px}.transport button{min-width:65px}.transport{gap:10px}.metrics b{font-size:22px}.metrics span{font-size:11px}.swatches{gap:10px}.colors{gap:10px}.color label{font-size:13px}}
+</style>
+<header>
+ <div class="mast"><svg viewBox="0 0 50 40" fill="none" aria-hidden="true"><path d="M4 21Q12 -7 25 21T46 21" stroke="currentColor" stroke-width="1.2"/><g fill="currentColor"><circle cx="4" cy="21" r="3.6"/><circle cx="14" cy="7" r="4.5"/><circle cx="25" cy="21" r="3.6"/><circle cx="36" cy="34" r="4.3"/><circle cx="46" cy="21" r="3.5"/></g></svg><h1>一摆成浪</h1></div>
+ <p>十五颗摆球 · 俯视实验</p>
+</header>
+<main>
+ <figure>
+  <div class="chamber"><canvas id="stage" role="img" aria-label="十五颗摆球的俯视动态图，点击一行可以选中该球"></canvas></div>
+  <div class="clock">
+   <div class="transport"><button id="play" class="primary">播放</button><input id="timeline" type="range" aria-label="时间，单位为秒" min="0" max="60" value="0" step="0.01"><output id="time" class="timer" for="timeline">0.00 秒</output></div>
+   <div class="buttons" id="jump"><button id="start">起点</button><button id="half">半程</button><button id="end">终点</button></div>
+  </div>
+ </figure>
+ <section class="side">
+  <h2>能一起回到起点吗？</h2>
+  <div class="mode"><strong>怎么定摆长</strong><span class="sub">只调整中间 13 颗的摆长</span></div>
+  <div class="segment"><button id="equal" aria-pressed="true">等距剪线</button><button id="counted" aria-pressed="false">按次数</button></div>
+  <p class="rule" id="rule"></p>
+  <div class="sample"><strong>观察时长</strong><span class="sub">切换时保持相同进度</span></div>
+  <div class="picker"><button id="t60" aria-pressed="true">60 秒</button><button id="t48" aria-pressed="false">48 秒</button></div>
+  <div class="sep">
+   <div class="row"><div class="watch"><span class="signal"></span><strong id="current">观察 03 号</strong></div><select id="ball" aria-label="选中摆球"></select></div>
+   <div class="metrics">
+    <div><span>摆长 / 厘米</span><b id="length"></b></div>
+    <div><span id="total-label">60 秒往返次数</span><b id="ball-count"></b></div>
+    <div><span>位移 / 厘米</span><b id="position"></b></div>
+   </div>
+   <p id="status"><span id="measure">已往返 <b id="elapsed"></b> 次</span><span id="state"></span></p>
+  </div>
+  <div class="sep">
+   <div class="color"><div class="colors"><span>球色</span><div class="swatches" id="palette"><button style="--dot:#f2c774" aria-label="黄铜" title="黄铜" aria-pressed="true"></button><button style="--dot:#80dace" aria-label="青玉" title="青玉" aria-pressed="false"></button><button style="--dot:#e2e8ef" aria-label="银白" title="银白" aria-pressed="false"></button></div></div><label><input type="checkbox" id="trail" checked>显示余迹</label></div>
+   <div class="tools">
+    <button id="csv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 10v10"/></svg>参数表 CSV</button>
+    <button id="png"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-4 3 2 4-5 5 5"/></svg>保存图片</button>
+   </div>
+   <p id="message" role="status"></p>
+  </div>
+ </section>
+</main>
+<footer>
+ <details id="math"><summary>摆长怎么算？</summary>
+ <p>在小角度近似下，若希望一颗摆球在 T 秒内往返 n 次，摆长 L = 9.81 × [T ÷ (2πn)]²，单位为米。摆长从悬点量到球心。按次数时，第 1 到 15 颗的 n 依次为 50 到 64。等距剪线时，先确定首尾长度，再把长度差平分为 14 份，逐颗求出各自的 n。</p>
+ <p>所有球从右端静止释放。t 秒时，水平位移 x = 2.4 × cos(2πnt ÷ T)，单位为厘米。负数偏左，正数偏右。第三颗用朱红标记。点击任意一行看参数，或暂停后拖动进度条。下载的参数表保留六位小数，图片记录当前时刻。</p></details>
+ <p>小角度理想模拟 · 水平振幅 2.4 厘米。画面横向放大，忽略阻力、摩擦和摆球间的作用。实物的回位时间会有偏差。</p>
+</footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), C=el('stage'), ctx=C.getContext('2d'), tau=2*Math.PI, N=15, A=2.4, g=9.81;
+let T=60, mode=0, focus=2, t=0, playing=false, stamp=0, hue=0, trails=true, rows=[], frame=0;
+const num=i=>String(i+1).padStart(2,'0'), rule=()=>mode?'按次数':'等距剪线', len=n=>g*(T/(tau*n))**2;
+const marks=['#f4c267','#73e2d1','#dce7f1','#ff7852'];
+const materials=[
+ ['#fff7c3','#f6d785','#dda749','#975426','#563723','#b87d45'],
+ ['#dafff9','#9af3db','#54bca9','#236066','#10333a','#68b5a8'],
+ ['#ffffff','#eaf2f2','#b7cbd6','#5c7582','#34424a','#a9b4c0'],
+ ['#ffd599','#ff9760','#e34c27','#a12412','#4c180e','#da7245']
+];
+function calculate(){
+ rows=Array.from({length:N},(_,i)=>{
+  const L=mode?len(50+i):len(50)+(len(64)-len(50))*i/14;
+  const n=mode?50+i:T/(tau*Math.sqrt(L/g));
+  return {L,n};
+ });
+}
+function pos(i,sec){return A*Math.cos(tau*rows[i].n*sec/T)}
+function signed(x,d=2){const s=Math.abs(x).toFixed(d);return (+s===0?'':x>0?'+':'−')+s}
+function press(id,q){el(id).setAttribute('aria-pressed',String(q))}
+function sync(){
+ calculate();
+ press('equal',!mode);press('counted',mode);press('t60',T===60);press('t48',T===48);
+ el('timeline').max=T;
+ el('rule').textContent=mode?'从 50 次排到 64 次，每颗比上一颗多往返一次，再反算摆长。':'第 1 颗最慢，第 15 颗最快。每根线依次缩短 '+((len(50)-len(64))*100/14).toFixed(3)+' 厘米。';
+ el('current').textContent='观察 '+num(focus)+' 号';
+ document.querySelector('.signal').style.background=marks[focus===2?3:hue];
+ el('ball').value=focus+1;el('total-label').textContent=T+' 秒往返次数';
+ el('length').textContent=(rows[focus].L*100).toFixed(2);
+ const n=rows[focus].n;el('ball-count').textContent=Math.abs(n-Math.round(n))<1e-9?Math.round(n):n.toFixed(2);
+ el('message').textContent='';
+ display();
+}
+function display(){
+ el('play').textContent=playing?'暂停':t===T?'重播':'播放';
+ for(const [id,at]of [['start',0],['half',T/2],['end',T]])press(id,Math.abs(t-at)<1e-8);
+ el('time').textContent=t.toFixed(2)+' 秒';el('timeline').value=t;el('timeline').style.setProperty('--fill',100*t/T+'%');
+ const x=pos(focus,t);el('position').textContent=signed(x);
+ const count=rows.filter((r,i)=>Math.abs(pos(i,t)-A)<1e-8).length;
+ const n=rows[focus].n*t/T;
+ el('elapsed').textContent=(t===T||t===0||t===T/2)&&Math.abs(n-Math.round(n))<1e-9?Math.round(n):n.toFixed(2);
+ el('state').textContent=t===0?'从右端出发，试试点「终点」。':t===T?(count===N?'15 颗都回到了最右端。':'只有 '+count+' 颗准确回到最右端。'):(t===T/2&&mode?'8 颗在右，7 颗在左。':x<-.005?'在中线左侧。':x>.005?'在中线右侧。':'经过中线。');
+ draw(ctx,C.width,C.height,false);
+}
+function bead(c,x,y,r,k){
+ const p=materials[k];c.save();c.translate(x,y);
+ c.scale(r,r);
+ const shadow=c.createRadialGradient(.47,.75,.1,.47,.75,1.55);shadow.addColorStop(0,'#000e0dce');shadow.addColorStop(.54,'#000807a1');shadow.addColorStop(1,'#00111100');c.fillStyle=shadow;c.fillRect(-1.2,-1,3.4,3.4);
+ const light=c.createRadialGradient(-.42,-.49,.04,-.13,-.14,1.18);
+ [0,.22,.45,.68,.85,1].forEach((u,i)=>light.addColorStop(u,p[i]));
+ c.beginPath();c.arc(0,0,1,0,tau);c.fillStyle=light;c.fill();c.clip();
+ c.beginPath();c.ellipse(-.34,-.55,.41,.13,-.46,0,tau);c.fillStyle='#fff7dcab';c.fill();
+ c.beginPath();c.ellipse(-.39,-.56,.13,.1,-.46,0,tau);c.fillStyle='#ffffffde';c.fill();
+ c.beginPath();c.arc(0,.04,.89,.32,1.62);c.strokeStyle=marks[k]+'ab';c.lineWidth=.065;c.stroke();
+ c.restore();
+}
+function draw(c,w,h,art){
+ const d=art?3:w/Math.max(C.clientWidth,1),u=w/d,v=h/d;
+ c.save();c.scale(d,d);
+ const margin=art?62:Math.min(u*.105,52),top=art?137:Math.min(38,v*.073),bottom=art?70:Math.min(26,v*.053),dy=(v-top-bottom)/N,r=Math.min(dy*.37,u*.032),ox=u/2,dx=u/2-margin-r;
+ const tone=c.createLinearGradient(0,0,u,v);tone.addColorStop(0,'#1b4e4a');tone.addColorStop(.34,'#123936');tone.addColorStop(.76,'#082a2c');tone.addColorStop(1,'#0c2c2b');c.fillStyle=tone;c.fillRect(0,0,u,v);
+ const halo=c.createRadialGradient(.28*u,.45*v,9,.42*u,.51*v,.65*v);halo.addColorStop(0,'#47837439');halo.addColorStop(1,'#081a1d75');c.fillStyle=halo;c.fillRect(0,0,u,v);
+ const line=(x,y,X,Y,color,width)=>{c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.lineWidth=width;c.strokeStyle=color;c.stroke()};
+ const words=(text,x,y,px,ink,family='-apple-system, "PingFang SC", sans-serif')=>{c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle';c.font=px+'px '+family;c.fillText(text,x,y)};
+ if(art){
+  words('一 摆 成 浪',ox,57,35,'#fff0cf','"Songti SC", serif');
+  words('十五颗摆球  ·  '+rule()+'  ·  '+t.toFixed(2)+' 秒',ox,100,14,'#d9c59f');
+  words('观察 '+T+' 秒     /     水平振幅 2.4 厘米     /     俯视',ox,v-36,13,'#92b2a9');
+ }else{
+  const p=top*.52;words('左',ox-dx,p,12,'#aac7bc');words('中线',ox,p,12,'#aac7bc');words('右',ox+dx,p,12,'#aac7bc');
+ }
+ for(let j=-2;j<=2;j++){
+  const x=ox+dx*j/2;c.setLineDash(j%2?[1,6]:j===0?[5,5]:[]);
+  line(x,top,x,v-bottom,j===0?'#a8ceae75':'#90b9b13d',1);
+ }
+ c.setLineDash([]);
+ for(let i=0;i<N;i++){
+  const y=top+dy*(i+.5),k=i===2?3:hue,color=marks[k],x=ox+pos(i,t)*dx/A,active=!art&&i===focus;
+  if(active){const stripe=c.createLinearGradient(0,0,u,0);stripe.addColorStop(0,color+'21');stripe.addColorStop(.6,color+'0c');stripe.addColorStop(1,color+'05');c.fillStyle=stripe;c.fillRect(0,y-dy*.48,u,dy*.96)}
+  line(ox-dx,y,ox+dx,y,active?color+'7a':'#a7c6bb35',active?1.2:.75);
+  for(const sign of [-1,1])line(ox+dx*sign,y-2.7,ox+dx*sign,y+2.7,'#a9c6b489',1);
+  if(!art)words(num(i),Math.min(margin*.5,24),y,Math.min(13,dy*.46),active?color:'#acbfb2','ui-monospace, monospace');
+  if(trails){
+   const span=Math.min(t,.16);
+   for(let j=0;j<31;j++){
+    let a=ox+pos(i,t-span*(31-j)/31)*dx/A,b=ox+pos(i,t-span*(30-j)/31)*dx/A;
+    c.globalAlpha=(j/31)**1.65*.6;line(a,y,b,y,color,r*(.14+j/90));
+   }
+   c.globalAlpha=1;
+  }
+  if(active){c.strokeStyle=color;c.lineWidth=1.1;c.beginPath();c.arc(x,y,r+Math.min(4,dy*.11),0,tau);c.stroke()}
+  bead(c,x,y,r,k);
+ }
+ c.restore();
+}
+function size(){
+ const d=Math.min(devicePixelRatio||1,3);
+ C.width=Math.round(C.clientWidth*d);C.height=Math.round(C.clientHeight*d);display()
+}
+function run(stampNow){
+ if(!playing)return;
+ t=Math.min(T,t+Math.max(0,stampNow-stamp)/1000);stamp=stampNow;
+ if(t>=T){t=T;playing=false}
+ display();if(playing)frame=requestAnimationFrame(run)
+}
+function pause(){playing=false;cancelAnimationFrame(frame)}
+function seek(sec){pause();t=Math.min(T,Math.max(0,sec));display()}
+el('play').onclick=()=>{if(playing)pause();else{if(t===T)t=0;playing=true;stamp=performance.now();frame=requestAnimationFrame(run)}display()};
+el('timeline').oninput=e=>seek(Number(e.target.value));
+el('start').onclick=()=>seek(0);el('half').onclick=()=>seek(T/2);el('end').onclick=()=>seek(T);
+el('equal').onclick=()=>{mode=0;sync()};el('counted').onclick=()=>{mode=1;sync()};
+for(const s of [48,60])el('t'+s).onclick=()=>{t=t/T*s;T=s;sync()};
+for(let i=0;i<N;i++)el('ball').add(new Option(num(i)+' 号',i+1));
+el('ball').onchange=e=>{focus=Number(e.target.value)-1;sync()};
+el('trail').onchange=e=>{trails=e.target.checked;sync()};
+C.onclick=e=>{
+ const rect=C.getBoundingClientRect(),h=rect.height,top=Math.min(38,h*.073),bottom=Math.min(26,h*.053);
+ const index=Math.floor((e.clientY-rect.top-top)/(h-top-bottom)*N);
+ if(index>=0&&index<N){focus=index;sync()}
+};
+const hues=Array.from(el('palette').children);hues.forEach((b,i)=>b.onclick=()=>{hue=i;hues.forEach((item,j)=>item.setAttribute('aria-pressed',String(i===j)));sync()});
+function save(blob,name){
+ if(!blob){el('message').textContent='保存失败，请检查浏览器下载权限。';return}
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);el('message').textContent='已生成 '+name
+}
+function exportName(ext){return '一摆成浪-'+rule()+'-'+T+'秒-'+t.toFixed(2)+'秒.'+ext}
+el('csv').onclick=()=>{
+ pause();display();
+ const values=[['编号','规则','观察时长(秒)','全程往返次数','摆长(厘米)','振幅(厘米)','当前时间(秒)','水平位移(厘米)']];
+ rows.forEach(({L,n},i)=>values.push([i+1,rule(),T,n.toFixed(6),(100*L).toFixed(6),A,t.toFixed(6),Number(pos(i,t).toFixed(6))]));
+ save(new Blob(['\uFEFF'+values.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),exportName('csv'))
+};
+el('png').onclick=()=>{
+ pause();display();
+ const a=document.createElement('canvas'),f=exportName('png');a.width=1800;a.height=2400;draw(a.getContext('2d'),a.width,a.height,true);a.toBlob(b=>save(b,f),'image/png')
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();display()}});
+sync();size();new ResizeObserver(size).observe(C);
+</script>
+</html>

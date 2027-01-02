@@ -1,3 +1,19 @@
+# 一摆成浪
+
+**[下载一摆成浪](https://github.com/zachshi-ai/zach-ai-tools/releases/download/pendulum-wave-v1/wave.html)**
+
+十五颗摆球一起从最右端出发，一分钟后还能一起回来吗？下载后用浏览器打开 `wave.html`，断网也能试。
+
+1. 先用「等距剪线」，点「终点」。红色的 03 号球在 60 秒内往返约 51.45 次，还在左边。
+2. 切到「按次数」，让相邻两颗球在一分钟内的往返次数相差一次。03 号球正好往返 52 次。点「半程」，8 颗在右、7 颗在左。再点「终点」，15 颗都回到最右端。
+3. 保持「按次数」，把时间改成「48 秒」。要让 03 号球仍然往返 52 次，摆长需要从 33.08 厘米缩短到 21.17 厘米。
+
+点「起点」再播放，观察波浪如何散开又合拢。点「参数表 CSV」导出每颗球的数据，或用「保存图片」留下当前画面。
+
+这里用的是理想小角度单摆模型，画面放大了摆幅，未模拟空气阻力和摩擦。
+
+---
+
 # 交接相册 / Handover Album
 
 **[下载交接相册](https://github.com/zachshi-ai/zach-ai-tools/releases/download/handover-album-v1/handover.html)**　·　**[Download Handover Album](https://github.com/zachshi-ai/zach-ai-tools/releases/download/handover-album-v1/handover.html)**
